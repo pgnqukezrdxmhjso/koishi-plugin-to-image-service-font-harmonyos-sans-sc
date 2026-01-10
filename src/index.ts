@@ -3,15 +3,15 @@ import type { Font, FontWeight, FontStyle } from "satori";
 import fs from "node:fs/promises";
 import path from "node:path";
 // noinspection ES6UnusedImports
-import {} from "koishi-plugin-vercel-satori-png-service";
+import {} from "koishi-plugin-to-image-service";
 
-const serviceName = "vercelSatoriPngServiceFontHarmonyOsSansSc";
+const serviceName = "toImageServiceFontHarmonyOsSansSc";
 
-class VercelSatoriPngServiceFontHarmonyOsSansSc extends Service {
+class ToImageServiceFontHarmonyOsSansSc extends Service {
   private _ctx: Context;
   constructor(
     ctx: Context,
-    config: VercelSatoriPngServiceFontHarmonyOsSansSc.Config,
+    config: ToImageServiceFontHarmonyOsSansSc.Config,
   ) {
     super(ctx, serviceName);
     this._ctx = ctx;
@@ -38,7 +38,7 @@ class VercelSatoriPngServiceFontHarmonyOsSansSc extends Service {
         });
       }
     }
-    this._ctx.vercelSatoriPngService.addFont(fonts);
+    this._ctx.toImageService.addFont(fonts);
   }
 
   private fontNames: string[] = [
@@ -51,12 +51,12 @@ class VercelSatoriPngServiceFontHarmonyOsSansSc extends Service {
   ];
 }
 
-namespace VercelSatoriPngServiceFontHarmonyOsSansSc {
-  export const inject = ["vercelSatoriPngService"];
+namespace ToImageServiceFontHarmonyOsSansSc {
+  export const inject = ["toImageService"];
 
   export const usage =
     '<a target="_blank" href="https://developer.huawei.com/consumer/cn/design/resource/">HarmonyOS Sans</a>';
   export interface Config {}
   export const Config: Schema<Config> = Schema.object({});
 }
-export default VercelSatoriPngServiceFontHarmonyOsSansSc;
+export default ToImageServiceFontHarmonyOsSansSc;
