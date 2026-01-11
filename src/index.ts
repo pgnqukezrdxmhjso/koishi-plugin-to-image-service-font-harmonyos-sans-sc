@@ -1,18 +1,13 @@
 import { Context, Schema, Service } from "koishi";
-import type { Font, FontWeight, FontStyle } from "satori";
 import fs from "node:fs/promises";
 import path from "node:path";
-// noinspection ES6UnusedImports
-import {} from "koishi-plugin-to-image-service";
+import { Font, FontWeight, FontStyle } from "koishi-plugin-to-image-service";
 
 const serviceName = "toImageServiceFontHarmonyOsSansSc";
 
 class ToImageServiceFontHarmonyOsSansSc extends Service {
   private _ctx: Context;
-  constructor(
-    ctx: Context,
-    config: ToImageServiceFontHarmonyOsSansSc.Config,
-  ) {
+  constructor(ctx: Context, config: ToImageServiceFontHarmonyOsSansSc.Config) {
     super(ctx, serviceName);
     this._ctx = ctx;
   }
@@ -35,6 +30,7 @@ class ToImageServiceFontHarmonyOsSansSc extends Service {
               `../fonts/HarmonyOS_Sans${["_SC", ""][j]}${"_" + fontName}${["", "_Italic"][j]}.ttf`,
             ),
           ),
+          supports: ["satori"],
         });
       }
     }
