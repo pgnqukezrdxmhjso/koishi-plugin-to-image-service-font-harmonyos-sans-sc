@@ -20,17 +20,14 @@ class ToImageServiceFontHarmonyOsSansSc extends Service {
     for (let i = 0; i < this.fontNames.length; i++) {
       const fontName = this.fontNames[i];
       for (let j = 0; j < 2; j++) {
+        const filePath = `fonts/HarmonyOS_Sans${["_SC", ""][j]}${"_" + fontName}${["", "_Italic"][j]}.ttf`;
         fonts.push({
           name: "HarmonyOS Sans",
           weight: ((i + 2) * 100) as FontWeight,
           style: ["normal", "italic"][j] as FontStyle,
-          data: await fs.readFile(
-            path.join(
-              __dirname,
-              `../fonts/HarmonyOS_Sans${["_SC", ""][j]}${"_" + fontName}${["", "_Italic"][j]}.ttf`,
-            ),
-          ),
-          supports: ["satori"],
+          data: await fs.readFile(path.join(__dirname, "../", filePath)),
+          format: "ttf",
+          filePath,
         });
       }
     }
